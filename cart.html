@@ -6,152 +6,107 @@
   <link rel="stylesheet" href="styl2.css">
 </head>
 <body>
+
 <div class="phone">
   <!-- Header -->
   <div class="header">
-
     <span class="back" onclick="goBack()">←</span>
-
     <h3>Cart</h3>
-
   </div>
 
   <!-- Content -->
-
-  <div class="content" id="cart-content">
-    
-    <!-- Cart items will render here -->
-  </div>
+  <div class="content" id="cart-content"></div>
 
   <!-- Bottom bar -->
   <div class="bottom-bar">
     <div class="price">$<span id="cart-total">0.00</span></div>
     <button class="order-btn" onclick="checkout()">ORDER NOW</button>
   </div>
+</div>
 
 <script>
 function goBack() {
-    window.location.href = "index1.html"; 
+    window.location.href = "index1.html";
 }
 
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 const cartContent = document.querySelector(".content");
-const priceEl = document.querySelector(".price");
+const totalEl = document.getElementById("cart-total");
 
 function renderCart() {
     cartContent.innerHTML = "";
     let total = 0;
 
-    if(cart.length === 0){
-        cartContent.innerHTML = "<p style='padding:20px; text-align:center;'>Your cart is empty.</p>";
-        priceEl.innerText = "$0.00";
+    if (cart.length === 0) {
+        cartContent.innerHTML =
+          "<p style='padding:20px;text-align:center;'>Your cart is empty.</p>";
+        totalEl.textContent = "0.00";
         return;
     }
 
     cart.forEach(item => {
-        const itemTotal = item.price * item.qty;
-        total += itemTotal;
+        total += item.price * item.qty;
 
         const itemEl = document.createElement("div");
         itemEl.className = "cart-item";
-        itemEl.style.display = "flex";
-        itemEl.style.justifyContent = "space-between";
-        itemEl.style.padding = "10px 16px";
-        itemEl.style.borderBottom = "1px solid #eee";
         itemEl.innerHTML = `
-            <div>
-                <h4 style="margin-bottom:4px;">${item.name}</h4>
-                <p style="font-size:13px;">$${item.price.toFixed(2)} × <span class="qty">${item.qty}</span></p>
-            </div>
-            <div>
-                <button class="minus-btn">−</button>
-                <button class="plus-btn" style="margin-left:8px;">+</button>
-            </div>
+          <div>
+            <h4>${item.name}</h4>
+            <p>$${item.price.toFixed(2)} × ${item.qty}</p>
+          </div>
+          <div>
+            <button class="minus">−</button>
+            <button class="plus">+</button>
+          </div>
         `;
 
-        // Minus button
-        itemEl.querySelector(".minus-btn").addEventListener("click", () => {
-            if(item.qty > 1){
-                item.qty--;
-            } else {
-                // remove if quantity is 1
-                cart = cart.filter(i => i.id.toString() !== item.id.toString());
-            }
+        itemEl.querySelector(".minus").onclick = () => {
+            if (item.qty > 1) item.qty--;
+            else cart = cart.filter(i => i.id !== item.id);
             saveCart();
             renderCart();
-        });
+        };
 
-        // Plus button
-        itemEl.querySelector(".plus-btn").addEventListener("click", () => {
+        itemEl.querySelector(".plus").onclick = () => {
             item.qty++;
             saveCart();
             renderCart();
-        });
+        };
 
         cartContent.appendChild(itemEl);
     });
 
-    priceEl.innerText = "$" + total.toFixed(2);
+    totalEl.textContent = total.toFixed(2);
 }
 
 function saveCart() {
     localStorage.setItem("cart", JSON.stringify(cart));
 }
 
-// Checkout button
 function checkout() {
     if (cart.length === 0) {
         alert("Your cart is empty!");
         return;
     }
 
-    // 1- Save order data
     const order = {
         items: cart,
-        total: cart.reduce((sum, item) => sum + item.price * item.qty, 0),
+        total: cart.reduce((sum, i) => sum + i.price * i.qty, 0),
         time: new Date().toISOString()
     };
 
     localStorage.setItem("lastOrder", JSON.stringify(order));
 
-    alert("Thank you for your order!"); // <-- alert before clearing
+    alert("Thank you for your order!");
 
-    // 2- Clear cart
     cart = [];
     saveCart();
 
-    // 3- Go to success page
     window.location.href = "success.html";
 }
 
-// Initial render
 renderCart();
-function checkout() {
-    if (cart.length === 0) {
-        alert("Your cart is empty!");
-        return;
-    }
-
-    // 1- Save order data
-    const order = {
-        items: cart,
-        total: cart.reduce((sum, item) => sum + item.price * item.qty, 0),
-        time: new Date().toISOString()
-    };
-
-    localStorage.setItem("lastOrder", JSON.stringify(order));
-
-    // 2- Clear cart
-    cart = [];
-    saveCart();
-
-    // 3- Go to success page
-    window.location.href = "success.html";
-}
-
-document.querySelector(".order-btn").addEventListener("click", checkout);
-
-
 </script>
+
 </body>
 </html>
