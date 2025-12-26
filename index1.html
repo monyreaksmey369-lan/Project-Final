@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAKVANDANG</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Yellowtail&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+
+  <div class="title">
+    <h1 style="padding-bottom: 10px">TAKVANDANG</h1>
+    <p class="smallText">Order your favourite food!</p>
+  </div>
+
+  <button class="dark-mode" onclick="toggleDarkMode()">
+    <span class="fa-solid fa-moon"></span>
+  </button>
+
+</div>
+
+  <!-- FOOD / DRINK -->
+  <div class="tabs">
+    <div class="tab active">Food</div>
+    <div class="tab">Drink</div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <div class="filter active">All</div>
+    <div class="filter">Most Order</div>
+    <div class="filter">Fast Food</div>
+
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="products">
+
+    <div class="menu" data-id="1">
+      <img src="pic/2.webp" class="image-hover-effect">
+      <h4>Beef+Vegetable</h4>
+      <div class="rating">
+        <span class="star">$ 4.9</span>
+        <button class="minus">−</button>
+        <span class="qty">0</span>
+        <button class="plus">+</button>
+      </div>
+    </div>
+
+    <div class="menu">
+      <img src="pic/3.png" class="image-hover-effect">
+      <h4>Salad</h4>
+      <div class="rating">
+        <span class="star">$ 4.8</span>
+        <button class="minus">−</button>
+        <span class="qty">0</span>
+        <button class="plus">+</button>
+      </div>
+    </div>
+
+    <div class="menu">
+      <img src="pic/5.png" class="image-hover-effect">
+      <h4>Ah Mok</h4>
+      <div class="rating">
+        <span class="star">$ 4.6</span>
+        <button class="minus">−</button>
+        <span class="qty">0</span>
+        <button class="plus">+</button>
+      </div>
+    </div>
+
+    <div class="menu">
+      <img src="pic/4.png" class="image-hover-effect">
+      <h4>Num-Banh-Chok-Khmer</h4>
+
+      <div class="rating">
+        
+        <span class="star">$ 4.5</span>
+        <button class="minus">−</button>
+        <span class="qty">0</span>
+        <button class="plus">+</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    
+    <div class="nav-icon">
+      <span class="fa-solid fa-house" alt=> </span>
+    </div>
+
+    <button class="add-btn">
+      <span class="fa-solid fa-cart-arrow-down" alt="cart"></span>
+      <span class="cart-count">0</span>
+    </button>
+
+    <button class="nav-icon" id="menuBtn">
+      <span class="fa-solid fa-receipt" alt="menu"></span>
+    </button>
+  </div>
+
+</div>
+<script src="index1.js"></script>
+<script>
+  document.getElementById("menuBtn").addEventListener("click", function () {
+    window.location.href = "stmenu.html"; // your new page
+  });
+</script>
+
+
+
+</body>
+</html>

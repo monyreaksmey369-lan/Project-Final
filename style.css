@@ -1,0 +1,381 @@
+:root{
+  --red:#ff2d2d;
+  --gray:#f3f3f3;
+  --dark:#222;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:#eaeaea;
+
+}
+
+.card {
+  width: 320px;
+  height: 620px;
+  border-radius: 28px;
+  background: linear-gradient(to bottom, #ff8b8b, #e60023);
+  position: relative;
+  overflow: hidden;
+  padding: 40px 25px;
+}
+
+.content {
+  text-align: center;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  height: 90%;
+}
+
+.content h1 {
+  font-family: "Lobster", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  text-shadow: 2px 4px 0 rgba(0, 0, 0, 0.733);
+  
+}
+
+.order-btn {
+  font-family: "Lobster", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  margin-top: 50px;
+  padding: 16px 30px;
+  font-size: 18px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.order-btn:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.big-burger {
+  position: absolute;
+  transform: translateX(-45%);
+  width: 220px;
+  bottom: -30px;
+  left: 10%;
+  z-index: 1;
+}
+
+.small-burger {
+  position: absolute;
+  width: 180px;
+  transform: translateX(-10%);
+  bottom: -30px;
+  left: 30%;
+  
+}
+.app{
+  width: 320px;
+  height: 620px;
+  background:#fff;
+  border-radius:24px;
+  overflow:hidden;
+}
+/* =======================
+   DARK MODE STYLES
+======================= */
+
+.app.dark{
+  background:#000000e5;
+  color:#fff;
+}
+
+/* Header text */
+.app.dark .header h1{
+  color:#fff;
+}
+
+.app.dark .ss{
+  color:#bbb;
+}
+
+/* Tabs */
+.app.dark .tab{
+  background:#222;
+  color:#ccc;
+}
+.app.dark .tab:hover{
+  background: white;
+  color: #000000;
+}
+.app.dark .tab.active{
+  background:var(--red);
+  color:#fff;
+}
+.app.dark .tab.active:hover{
+  background: white;
+  color: #000000;
+}
+/* Filters */
+.app.dark .filter{
+  background:#222;
+  color:#ccc;
+}
+.app.dark .filter:hover{
+  background: white;
+  color: #000000;
+}
+.app.dark .filter.active{
+  background:var(--red);
+  color:#fff;
+}
+.app.dark .filter.active:hover{
+  background: #fff;
+  color: #000000;
+}
+/* Menu cards */
+.app.dark .menu{
+  background:#ffffff;
+  box-shadow:0 4px 12px rgba(255,255,255,0.08);
+}
+
+.app.dark .menu h4{
+  color:#000000;
+}
+
+.app.dark .menu small{
+  color:#aaa;
+}
+
+/* Rating price */
+.app.dark .star{
+  color:#ffb74d;
+}
+
+/* Bottom nav */
+.app.dark .bottom-nav{
+  background:red;
+}
+
+/* Add button */
+.app.dark .add-btn{
+  background:var(--red);
+  border-color:#000000;
+}
+
+/* Plus & minus buttons */
+.app.dark .plus,
+.app.dark .minus,
+.app.dark .qty{
+  background:#fffdfd;
+  color:#000000;
+}
+
+.header{
+  padding:20px; 
+  display:flex;
+  justify-content:space-between;
+  align-items:self-start;
+}
+.title{
+  display:flex;
+  flex-direction:column;
+}
+.dark-mode{
+  background: var(--dark);
+  border-radius: 30%;
+  padding:6px;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+.header h1{
+  margin:0;
+  font-family: "Lobster", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+
+}
+
+.smallText{
+  margin-top:6px;
+  color:#666;
+  font-size:12px;
+}
+
+/* TABS */
+.tabs{
+  display:flex;
+  gap:10px;
+  padding:0 20px;
+}
+.tab{
+  flex:1;
+  padding:8px;
+  border-radius:20px;
+  background:var(--gray);
+  text-align:center;
+  font-size:14px;
+}
+.tab.active{
+  background:var(--red);
+  color:#fff;
+}
+.tab:hover{
+    background:#eaeaea;
+}
+.tab.active:hover {
+  background: rgb(196, 70, 70)
+}
+
+/* FILTERS */
+.filters{
+  display:flex;
+  gap:10px;
+  padding:15px 20px;
+}
+.filter{
+  padding:8px 14px;
+  border-radius:18px;
+  background:var(--gray);
+  font-size:12px;
+}
+.filter.active{
+  background:var(--red);
+  color:#fff;
+}
+.filter:hover{
+    background:#eaeaea;
+
+}
+.filter.active:hover{
+  background: rgb(196, 70, 70)
+}
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  padding:20px;
+}
+
+.menu{
+  height: 163px;
+  background:#fff;
+  border-radius:16px;
+  padding:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.menu img{
+  width:100%;
+  height:65px;
+  object-fit:contain;
+}
+
+.menu h4{
+  margin:10px 0 4px;
+  font-size:14px;
+}
+
+.menu small{
+  color:#666;
+  font-size:12px;
+}
+
+.rating{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:9px;
+  font-size:13px;
+}
+
+.star{
+  color:#ffa500;
+}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  display:flex;
+  justify-content:space-evenly;
+  align-items:center;
+  background:var(--red);
+  padding:12px 0;
+}
+
+.nav-icon{
+  position: relative;
+  background:red;
+  color:white;
+  font-size:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size: 18px;
+  cursor:pointer;
+  border: var(--red);
+
+  border-radius: 20px;
+}
+.nav-icon{
+  outline: none;
+}
+.add-btn{
+  position: relative;
+  background:red;
+  color:white;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border: 6px solid #fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:-40px;
+  font-size: 18px;
+  cursor:pointer;
+}
+.add-btn{
+  outline: none;
+}
+.add-btn:hover{
+  background:#e60023;
+}
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #ff2d2d;
+  color: #fff;
+  font-size: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plus, .minus{
+  background: white;
+  border: none;
+}
+.image-hover-effect {
+  transition: transform 0.3s ease-in-out;
+}
+
+.image-hover-effect:hover {
+  transform: scale(1.1);
+}

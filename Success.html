@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Success</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ddd;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+
+    .phone {
+      width: 320px;
+      height: 640px;
+      background: #f0f0f0;
+      border-radius: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 16px;
+      text-align: center;
+      width: 80%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .icon {
+      width: 60px;
+      height: 60px;
+      background: red;
+      border-radius: 50%;
+      color: white;
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+    }
+
+    h2 {
+      color: red;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: red;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="card">
+    <div class="icon">✓</div>
+    <h2>Success!</h2>
+    <p>Your order has been sent to the kitchen.<br>We'll bring it to your table shortly.</p>
+    <button onclick="goBack()">Go Back</button>
+  </div>
+</div>
+
+<script>
+function goBack(){
+  window.location.href = "index1.html";
+}
+
+const order = JSON.parse(localStorage.getItem("lastOrder"));
+
+if (order) {
+  console.log("Order items:", order.items);
+  console.log("Total:", order.total);
+}
+
+</script>
+
+</body>
+</html>
